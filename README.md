@@ -26,8 +26,8 @@ Las librerías y herramientas principales utilizadas en este proyecto son:
 
 ---
 
-## 2. Instrucciones de Ejecución del Aplicativo
-1. **Activar el entorno virtual** (creado previamente con Python 3.11):
+## 2. Base de datos
+1. **Crear base de datos en PostgreSQL**
    ```sql
     CREATE TABLE public.clientes (
         id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
