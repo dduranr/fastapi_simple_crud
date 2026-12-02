@@ -98,4 +98,34 @@ def create_customer(db: Session, customer_data: CustomerCreate) -> CustomerModel
         raise
 
 
+def update_customer_status(db: Session, customer: CustomerModel, new_status: str) -> CustomerModel:
+    """
+    Actualiza exclusivamente el estado (status) de un cliente existente en la base de datos.
+
+    Nota de Arquitectura sobre la Validación del Estado:
+    - La validación estricta de que el nuevo estado sea estrictamente uno de los 
+      permitidos ('ACTIVE', 'PENDING' o 'BLOCKED') NO se realiza dentro de esta función CRUD.
+    - Dicha responsabilidad de validación y filtrado recae en la capa de esquemas 
+      Pydantic (mediante el esquema CustomerStatusUpdate y su regla 'pattern' en la 
+      capa API/Controlador). Por lo tanto, cuando el dato llega a esta función CRUD, 
+      ya ha sido rigurosamente validado y garantizado por la API, o en su defecto 
+      la base de datos cuenta con una restricción CHECK (chk_clientes_status) que 
+      rechazará cualquier valor inválido a nivel de persistencia.
+
+    Args:
+        db (Session): Sesión activa de SQLAlchemy.
+        customer (CustomerModel): Instancia del modelo CustomerModel del cliente a actualizar.
+        new_status (str): Nuevo valor de estado a asignar (previamente validado por Pydantic).
+
+    Returns:
+        CustomerModel: El registro actualizado con el nuevo estado.
+    """
+    customer.status = new_status
+    db.commit()
+    db.refresh(customer)
+    return customer
+
+
+
+
 

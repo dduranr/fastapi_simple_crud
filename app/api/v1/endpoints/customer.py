@@ -3,12 +3,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from app.core.database import get_db
-from app.schemas.customer import CustomerCreate, CustomerResponse
+from app.schemas.customer import CustomerCreate, CustomerResponse, CustomerStatusUpdate
 from app.crud.customer import (
     create_customer,
     get_customer_by_email,
     get_customer_by_id,
     get_customers,
+    update_customer_status,
 )
 
 # ==============================================================================
@@ -108,5 +109,32 @@ def create_new_customer(customer_in: CustomerCreate, db: Session = Depends(get_d
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Ocurrió un error al crear el cliente.",
         )
+
+
+@router.patch("/{customer_id}/status", response_model=CustomerResponse, status_code=status.HTTP_200_OK)
+def update_status(customer_id: int, status_in: CustomerStatusUpdate, db: Session = Depends(get_db)):
+    """
+    Endpoint HTTP PATCH para actualizar exclusivamente el estado (status) de un cliente específico.
+
+    Args:
+        customer_id (int): ID único numérico del cliente en la ruta URL (`/customers/{customer_id}/status`).
+        status_in (CustomerStatusUpdate): Esquema Pydantic que valida el nuevo estado ('ACTIVE', 'PENDING', 'BLOCKED').
+        db (Session): Sesión de base de datos inyectada mediante dependencias.
+
+    Returns:
+        CustomerResponse: El cliente actualizado serializado según el esquema de salida.
+
+    Raises:
+        HTTPException (404 Not Found): Si no existe ningún cliente con el ID especificado.
+    """
+    customer = get_customer_by_id(db=db, customer_id=customer_id)
+    if not customer:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Cliente no encontrado.",
+        )
+    updated_customer = update_customer_status(db=db, customer=customer, new_status=status_in.status)
+    return updated_customer
+
 
 
