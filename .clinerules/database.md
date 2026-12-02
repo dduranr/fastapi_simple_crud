@@ -1,0 +1,1 @@
+/Users/duran/Projects/www/python/fastapi_simple_crud/.ia/steering-docs/database.md

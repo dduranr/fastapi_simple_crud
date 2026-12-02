@@ -157,7 +157,7 @@ celerybeat.pid
 *.sage.py
 
 # Environments
-.env
+# .env  # En un aplicativo real jamás debería subirse un archivo sensible como éste, pero en el presente caso se sube para efectos didácticos
 .venv
 env/
 venv/
