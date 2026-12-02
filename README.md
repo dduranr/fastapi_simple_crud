@@ -26,7 +26,23 @@ Las librerías y herramientas principales utilizadas en este proyecto son:
 
 ---
 
-## 2. Instrucciones de Ejecución del Aplicativo
+## 2. Base de datos
+1. **Crear base de datos en PostgreSQL**
+   ```sql
+    CREATE TABLE public.clientes (
+        id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        name       VARCHAR(255) NOT NULL,
+        email      VARCHAR(255) NOT NULL UNIQUE,
+        status     VARCHAR(20)  NOT NULL DEFAULT 'PENDING',
+        created_at TIMESTAMPTZ  NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+        CONSTRAINT chk_clientes_status
+            CHECK (status IN ('ACTIVE', 'PENDING', 'BLOCKED'))
+    );
+   ```
+---
+
+## 3. Instrucciones de Ejecución del Aplicativo
 1. **Activar el entorno virtual** (creado previamente con Python 3.11):
    ```bash
    source venv/bin/activate
@@ -39,7 +55,7 @@ Las librerías y herramientas principales utilizadas en este proyecto son:
 
 ---
 
-## 3. Ejemplos Básicos de Consumo de la API
+## 4. Ejemplos Básicos de Consumo de la API
 
 ### A. Verificar estado de salud (Health Check)
 * **Petición**: `GET /health`
@@ -96,7 +112,7 @@ Las librerías y herramientas principales utilizadas en este proyecto son:
 
 ---
 
-## 4. Instrucciones para Ejecución de Pruebas Unitarias
+## 5. Instrucciones para Ejecución de Pruebas Unitarias
 Con el entorno virtual activo, ejecute la suite de pruebas automatizadas mediante pytest asegurando la resolución del PYTHONPATH:
 ```bash
 PYTHONPATH=. venv/bin/pytest tests/unit_tests.py
