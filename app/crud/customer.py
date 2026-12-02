@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import List, Optional
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.customer import CustomerModel
@@ -26,6 +26,39 @@ def get_customer_by_email(db: Session, email: str) -> Optional[CustomerModel]:
         de la tabla 'clientes'), o None si no existe ningún registro con dicho correo.
     """
     return db.query(CustomerModel).filter(CustomerModel.email == email).first()
+
+
+def get_customer_by_id(db: Session, customer_id: int) -> Optional[CustomerModel]:
+    """
+    Busca y recupera un cliente registrado en la base de datos según su identificador único (ID).
+
+    Args:
+        db (Session): Sesión activa de SQLAlchemy para la consulta.
+        customer_id (int): Identificador único numérico del cliente.
+
+    Returns:
+        Optional[CustomerModel]: El registro encontrado en la base de datos mapeado como un 
+        objeto (instancia) de la clase CustomerModel de SQLAlchemy, o None si no existe.
+    """
+    return db.query(CustomerModel).filter(CustomerModel.id == customer_id).first()
+
+
+def get_customers(db: Session, status: Optional[str] = None) -> List[CustomerModel]:
+    """
+    Recupera una lista de todos los clientes registrados en la base de datos, 
+    con la opción de filtrar opcionalmente por su estado (status).
+
+    Args:
+        db (Session): Sesión activa de SQLAlchemy para la consulta.
+        status (Optional[str]): Filtro opcional por estado del cliente (ej. 'ACTIVE', 'PENDING', 'BLOCKED').
+
+    Returns:
+        List[CustomerModel]: Lista de objetos CustomerModel que coinciden con los criterios.
+    """
+    query = db.query(CustomerModel)
+    if status is not None:
+        query = query.filter(CustomerModel.status == status)
+    return query.all()
 
 
 def create_customer(db: Session, customer_data: CustomerCreate) -> CustomerModel:
@@ -63,5 +96,6 @@ def create_customer(db: Session, customer_data: CustomerCreate) -> CustomerModel
     except IntegrityError:
         db.rollback()
         raise
+
 
 
