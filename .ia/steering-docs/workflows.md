@@ -18,10 +18,19 @@ Instrucciones operativas para la gestión del entorno de desarrollo, ejecución 
    *(Alternativamente, se puede utilizar Uvicorn: `uvicorn app.main:app --reload`)*
 
 ## Ejecución de Pruebas
-* Ejecutar la suite de pruebas con pytest (asegurando el entorno virtual activo):
-   ```bash
-   pytest
-   ```
+* **Herramientas utilizadas:** `pytest` como framework de pruebas y `TestClient` (de FastAPI) para realizar solicitudes HTTP simuladas a los endpoints de la API.
+* **Procedimiento y Comandos:**
+  1. Activar el entorno virtual:
+     ```bash
+     source venv/bin/activate
+     ```
+  2. Ejecutar las pruebas asegurando que el directorio raíz esté en el PYTHONPATH para la correcta resolución de los módulos (`app`):
+     ```bash
+     PYTHONPATH=. pytest
+     ```
+* **Casos de prueba implementados (`tests/test_customer.py`):**
+  - `test_create_customer`: Verifica la creación exitosa de un cliente a través del endpoint `POST /customers`, validando el código de respuesta HTTP `201 Created`, la serialización correcta del esquema y que el estado por defecto sea `PENDING`.
+  - `test_create_customer_duplicate_email`: Verifica que al intentar registrar un cliente con un correo electrónico duplicado, la API retorne correctamente un código HTTP `400 Bad Request` controlado mediante `HTTPException`.
 
 ## Gestión de Migraciones (Alembic)
 * Crear una nueva migración:
