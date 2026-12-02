@@ -12,11 +12,21 @@ class CustomerCreate(BaseModel):
     email: EmailStr
 
 
+class CustomerStatusUpdate(BaseModel):
+    """
+    Esquema Pydantic para actualizar exclusivamente el estado (status) de un cliente.
+    Valida que el estado proporcionado pertenezca a los valores permitidos en la BD:
+    'ACTIVE', 'PENDING' o 'BLOCKED'.
+    """
+
+    status: str = Field(..., pattern="^(ACTIVE|PENDING|BLOCKED)$")
+
+
 class CustomerResponse(BaseModel):
     """
     Esquema Pydantic para la respuesta de un cliente (datos de salida).
 
-    ¿Qué es un Schema (Esquema) y cómo se diferencia del Modelo?
+    Detalles sobre el Schema y el Modelo?
     - Un Schema de Pydantic define la estructura, validación, tipos de datos y 
       reglas de serialización para los datos que entran y salen a través de los 
       endpoints HTTP de FastAPI (API contracts).
@@ -38,5 +48,6 @@ class CustomerResponse(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
 
 
