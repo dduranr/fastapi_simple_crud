@@ -4,7 +4,7 @@
 Este documento define la estructura y componentes del proyecto basado en Python, FastAPI y SQLAlchemy.
 
 ## Runtime y Tecnologías
-* **Python:** 3.11+
+* **Python:** 3.11+ (Instalado mediante Homebrew como `python3.11`, a diferencia de la versión por defecto del sistema macOS que es 3.9.6. El entorno virtual debe crearse y ejecutarse explícitamente con `python3.11 -m venv venv`).
 * **Framework Web:** FastAPI
 * **ORM:** SQLAlchemy (con soporte async/sync)
 * **Validación de Datos:** Pydantic v2
@@ -18,3 +18,4 @@ Este documento define la estructura y componentes del proyecto basado en Python,
   * `schemas/`: Esquemas de Pydantic para validación y serialización de datos.
   * `crud/`: Funciones de acceso a datos y operaciones CRUD.
 * `tests/`: Pruebas unitarias y de integración (pytest).
+
