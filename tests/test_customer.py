@@ -202,4 +202,18 @@ def test_update_customer_status():
     assert response_invalid.status_code == 422
 
 
+def test_health_check():
+    """
+    Prueba unitaria para verificar el endpoint de salud (Health Check).
+
+    Valida que:
+    - La solicitud GET a /health retorne un código HTTP 200 OK.
+    - El cuerpo de la respuesta contenga exactamente `{"status": "ok"}`.
+    """
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
+
 
