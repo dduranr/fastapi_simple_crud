@@ -1,13 +1,13 @@
 # Gestión de Base de Datos (database.md)
 
 ## Objetivo
-Configuración y reglas de seguridad para la interacción con la base de datos vía MCP.
+Configuración y reglas de buenas prácticas para la interacción con la base de datos mediante SQLAlchemy y migraciones con Alembic.
 
-## Credenciales
-* db_user: postgres18
-* db_name: odoo_dev
+## Conexión y Sesiones
+* Utilizar `SessionLocal` o dependencias de FastAPI (`Depends(get_db)`) para la inyección de sesiones de SQLAlchemy de manera segura y garantizando el cierre correcto de la conexión.
+* Gestionar transacciones explícitamente (`db.commit()`, `db.rollback()`, `db.refresh()`).
 
 ## Reglas de Interacción
-* **Integridad:** Respetar la integridad referencial de Odoo (tablas ir_model_data, restricciones res_company).
-* **Seguridad:** No ejecutar cambios masivos (UPDATE, DELETE) sin antes haber realizado una consulta de validación (SELECT sobre los registros afectados).
-* **MCP:** Se utiliza el MCP postgresql-18-shared para ejecutar consultas SQL necesarias para auditoría o debugging.
+* **Integridad:** Respetar las restricciones de claves foráneas, índices y tipos de datos definidos en los modelos SQLAlchemy.
+* **Seguridad:** Evitar consultas SQL crudas (`text()`) a menos que sea estrictamente necesario y seguro contra inyecciones SQL.
+* **Migraciones:** Utilizar Alembic para cualquier cambio en el esquema de la base de datos. No modificar la BD directamente sin versionar la migración.
