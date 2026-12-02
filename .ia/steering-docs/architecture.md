@@ -1,16 +1,20 @@
 # Arquitectura del Entorno (architecture.md)
 
 ## Objetivo
-Este documento define la topología física del entorno para evitar que el agente intente acceder a rutas inexistentes o protegidas dentro de los contenedores.
+Este documento define la estructura y componentes del proyecto basado en Python, FastAPI y SQLAlchemy.
 
-## runtime
-* **Entorno:** macOS Tahoe
-* **Runtime de contenedores:** Colima
+## Runtime y Tecnologías
+* **Python:** 3.11+
+* **Framework Web:** FastAPI
+* **ORM:** SQLAlchemy (con soporte async/sync)
+* **Validación de Datos:** Pydantic v2
+* **Base de Datos:** PostgreSQL / SQLite
 
-## Distribución de Servicios
-1. **PostgreSQL 18:** /Users/duran/Projects/www/shared/postgres-18
-2. **Odoo 20:** /Users/duran/Projects/www/odoo-dev
-
-## Visibilidad del Sistema de Archivos
-* La IA solo tiene acceso directo al sistema de archivos del host en la ruta: /Users/duran/Projects/www/odoo-dev/.
-* **Nota crítica:** No se debe intentar acceder a rutas internas del contenedor de Odoo (como /var/lib/odoo o /usr/lib/python3/...). Toda interacción con archivos debe realizarse exclusivamente a través de los volúmenes montados en /Users/duran/Projects/www/odoo-dev/custom-addons.
+## Estructura del Proyecto
+* `app/`: Directorio principal de la aplicación FastAPI.
+  * `api/`: Routers y endpoints de la API (v1, etc.).
+  * `core/`: Configuración, seguridad, dependencias y base de datos (`database.py`, `config.py`).
+  * `models/`: Modelos de SQLAlchemy (ORM).
+  * `schemas/`: Esquemas de Pydantic para validación y serialización de datos.
+  * `crud/`: Funciones de acceso a datos y operaciones CRUD.
+* `tests/`: Pruebas unitarias y de integración (pytest).
